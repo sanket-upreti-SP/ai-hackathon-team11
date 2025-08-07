@@ -123,18 +123,6 @@ export default function LoginPage() {
 
 					<CardContent className="p-6">
 						{/* Demo Credentials Helper */}
-						<div className="mb-4 rounded-lg border border-shortpoint-border-light bg-shortpoint-light p-3">
-							<p className="mb-2 text-shortpoint-text-subtle text-xs">
-								Demo credentials:
-							</p>
-							<button
-								type="button"
-								onClick={fillDefaultCredentials}
-								className="text-shortpoint-primary text-xs underline hover:no-underline"
-							>
-								Use admin@shortpoint.com / shortpoint123
-							</button>
-						</div>
 
 						<form onSubmit={handleSubmit} className="space-y-4">
 							{/* General Error */}
