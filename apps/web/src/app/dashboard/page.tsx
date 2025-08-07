@@ -4,12 +4,15 @@ import { Plus, Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import { SiteCard } from "@/components/dashboard/site-card";
 import { Input } from "@/components/ui/input";
+import { useRouter } from "next/navigation";
+import { generateUniqueId } from "@/lib/utils";
 import { useDashboardStore } from "@/stores/dashboard-store";
 import { useTenantStore } from "@/stores/tenant-store";
 import { showNotification, useUIStore } from "@/stores/ui-store";
 import type { Site } from "@/types/tenant";
 
 export default function DashboardPage() {
+	const router = useRouter();
 	const { sites, isLoading, fetchSites } = useTenantStore();
 	const { getFilteredSites } = useDashboardStore();
 	const { setActiveModal } = useUIStore();
@@ -28,7 +31,8 @@ export default function DashboardPage() {
 	}, [sites, getFilteredSites]);
 
 	const handleCreateSite = () => {
-		setActiveModal("create-site");
+		const newSiteId = generateUniqueId();
+		router.push(`/dashboard/site/${newSiteId}`);
 	};
 
 	const handleEditSite = (site: Site) => {
