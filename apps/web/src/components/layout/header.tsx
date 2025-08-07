@@ -1,8 +1,9 @@
 "use client";
 
-import { User } from "lucide-react";
+import { LogOut, User } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import {
 	DropdownMenu,
@@ -16,6 +17,12 @@ import { useAuthStore } from "@/stores/auth-store";
 
 export function Header() {
 	const { user, logout } = useAuthStore();
+	const router = useRouter();
+
+	const handleLogout = () => {
+		logout();
+		router.push("/login");
+	};
 
 	return (
 		<header className="h-[60px] flex-shrink-0 border-shortpoint-border border-b bg-white">
@@ -74,9 +81,10 @@ export function Header() {
 							<DropdownMenuSeparator />
 
 							<DropdownMenuItem
-								onClick={logout}
+								onClick={handleLogout}
 								className="text-red-600 focus:text-red-600"
 							>
+								<LogOut className="mr-2 h-4 w-4" />
 								Sign Out
 							</DropdownMenuItem>
 						</DropdownMenuContent>

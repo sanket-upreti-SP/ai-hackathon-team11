@@ -59,8 +59,8 @@ export function SiteCard({ site, onEdit, onDelete }: SiteCardProps) {
 			// Navigate to the template page
 			window.location.href = site.template.url;
 			// Prevent navigation if clicking on dropdown menu
-		};
-	}
+		}
+	};
 
 	return (
 		<Link href={`/dashboard/site/${site.id}`} onClick={handleCardClick}>

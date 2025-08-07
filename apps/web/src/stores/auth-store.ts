@@ -1,76 +1,109 @@
 import { create } from "zustand";
-import type { AuthState, AuthUser } from "@/types/auth";
+import type { AuthState, LoginCredentials, User } from "@/types/auth";
+import {
+	authenticateUser,
+	clearUserSession,
+	getUserBySession,
+	setUserSession,
+} from "@/utils/auth";
 
 interface AuthActions {
-	setUser: (user: AuthUser | null) => void;
-	setLoading: (loading: boolean) => void;
-	setError: (error: string | null) => void;
-	login: (email: string, password: string) => Promise<void>;
+	login: (credentials: LoginCredentials) => Promise<User>;
 	logout: () => void;
+	checkAuth: () => User | null;
+	setUser: (user: User | null) => void;
+	setIsAuthenticated: (isAuthenticated: boolean) => void;
+	setIsLoading: (isLoading: boolean) => void;
+	setError: (error: string | null) => void;
 	clearError: () => void;
 }
 
-type AuthStore = AuthState & AuthActions;
+interface AuthStore extends AuthState, AuthActions {
+	error: string | null;
+}
 
 export const useAuthStore = create<AuthStore>((set, _get) => ({
 	// Initial state
 	user: null,
-	isLoading: false,
 	isAuthenticated: false,
+	isLoading: false,
 	error: null,
 
 	// Actions
-	setUser: (user) =>
-		set({
-			user,
-			isAuthenticated: !!user,
-			error: null,
-		}),
-
-	setLoading: (isLoading) => set({ isLoading }),
-
-	setError: (error) => set({ error, isLoading: false }),
-
-	clearError: () => set({ error: null }),
-
-	// Mock login function - will be replaced with Clerk integration
-	login: async (email: string, _password: string) => {
+	login: async (credentials: LoginCredentials) => {
 		set({ isLoading: true, error: null });
-
 		try {
-			// Simulate API call delay
-			await new Promise((resolve) => setTimeout(resolve, 1000));
+			const user = authenticateUser(credentials);
 
-			// Mock successful login
-			const mockUser: AuthUser = {
-				id: "1",
-				clerkId: "clerk_123",
-				email,
-				role: "ADMIN",
-				tenantId: "tenant_1",
-				firstName: "John",
-				lastName: "Doe",
-				avatar: undefined,
-			};
+			if (!user) {
+				throw new Error("Invalid email or password");
+			}
+
+			// Set session
+			setUserSession(user);
 
 			set({
-				user: mockUser,
+				user,
 				isAuthenticated: true,
 				isLoading: false,
 				error: null,
 			});
-		} catch (_error) {
+
+			return user;
+		} catch (error) {
+			const errorMessage =
+				error instanceof Error ? error.message : "Login failed";
 			set({
-				error: "Login failed. Please try again.",
+				user: null,
+				isAuthenticated: false,
 				isLoading: false,
+				error: errorMessage,
 			});
+			throw error;
 		}
 	},
 
-	logout: () =>
+	logout: () => {
+		clearUserSession();
 		set({
 			user: null,
 			isAuthenticated: false,
+			isLoading: false,
 			error: null,
-		}),
+		});
+	},
+
+	checkAuth: () => {
+		const user = getUserBySession();
+		set({
+			user,
+			isAuthenticated: !!user,
+			isLoading: false,
+		});
+		return user;
+	},
+
+	setUser: (user: User | null) => {
+		set({
+			user,
+			isAuthenticated: !!user,
+			error: null,
+		});
+	},
+
+	setIsAuthenticated: (isAuthenticated: boolean) => {
+		set({ isAuthenticated });
+	},
+
+	setIsLoading: (isLoading: boolean) => {
+		set({ isLoading });
+	},
+
+	setError: (error: string | null) => {
+		set({ error, isLoading: false });
+	},
+
+	clearError: () => {
+		set({ error: null });
+	},
 }));

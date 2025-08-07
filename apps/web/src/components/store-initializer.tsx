@@ -14,12 +14,11 @@ export function StoreInitializer() {
 		const mockUser = getCurrentUser();
 		setUser({
 			id: mockUser.id,
-			clerkId: mockUser.clerkId,
 			email: mockUser.email,
-			role: mockUser.role,
-			tenantId: mockUser.tenantId,
-			firstName: mockUser.firstName,
-			lastName: mockUser.lastName,
+			role: mockUser.role as "admin" | "user",
+			tenantId: mockUser.tenantId || "",
+			firstName: mockUser.firstName || "",
+			lastName: mockUser.lastName || "",
 			avatar: mockUser.avatar,
 		});
 
