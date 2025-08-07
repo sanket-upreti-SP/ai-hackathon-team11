@@ -1,15 +1,18 @@
 "use client";
 
 import { Plus, Search } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { SiteCard } from "@/components/dashboard/site-card";
 import { Input } from "@/components/ui/input";
+import { generateUniqueId } from "@/lib/utils";
 import { useDashboardStore } from "@/stores/dashboard-store";
 import { useTenantStore } from "@/stores/tenant-store";
 import { showNotification, useUIStore } from "@/stores/ui-store";
 import type { Site } from "@/types/tenant";
 
 export default function DashboardPage() {
+	const router = useRouter();
 	const { sites, isLoading, fetchSites } = useTenantStore();
 	const { getFilteredSites } = useDashboardStore();
 	const { setActiveModal } = useUIStore();
@@ -28,7 +31,8 @@ export default function DashboardPage() {
 	}, [sites, getFilteredSites]);
 
 	const handleCreateSite = () => {
-		setActiveModal("create-site");
+		const newSiteId = generateUniqueId();
+		router.push(`/dashboard/site/${newSiteId}`);
 	};
 
 	const handleEditSite = (site: Site) => {
@@ -68,7 +72,7 @@ export default function DashboardPage() {
 				</div>
 			</div>
 			{/* Sites Grid - matches dashboard.svg layout with 6 cards in 2 rows */}
-			<div className="grid h-full grid-cols-3 gap-6">
+			<div className="grid grid-cols-3 gap-6">
 				{!isLoading && sites.length === 0 ? (
 					<div className="col-span-3 flex items-center justify-center">
 						<div className="text-center">
