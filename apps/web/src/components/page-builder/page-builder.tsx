@@ -14,10 +14,11 @@ import {
 	SortableContext,
 	verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
-import { Eye, Save } from "lucide-react";
+import { Eye, GripVertical, Save } from "lucide-react";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "../ui/card";
 import { ComponentEditor } from "./component-editor";
 import { ComponentSidebar } from "./component-sidebar";
 import { PageCanvas } from "./page-canvas";
