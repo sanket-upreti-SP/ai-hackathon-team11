@@ -7,11 +7,24 @@
 	--font-sans:
 		"Inter", "Geist", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
 		"Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+	/* ShortPoint Design System Colors */
+	--color-shortpoint-primary: #3161d1;
+	--color-shortpoint-secondary: #5774a8;
+	--color-shortpoint-light: #e7f5ff;
+	--color-shortpoint-border: #deefff;
+	--color-shortpoint-background: #f5f6fa;
+	--color-shortpoint-text-primary: #202224;
+	--color-shortpoint-text-subtle: #5774a8;
+	--color-shortpoint-text-brand: #3161d1;
+	--color-shortpoint-text-neutral: #607cad;
+	--color-shortpoint-text-placeholder: #adb5bd;
+	--color-shortpoint-border-light: #eaeaea;
 }
 
 html,
 body {
-	@apply bg-white dark:bg-gray-950;
+	@apply bg-shortpoint-background dark:bg-gray-950;
 
 	@media (prefers-color-scheme: dark) {
 		color-scheme: dark;
