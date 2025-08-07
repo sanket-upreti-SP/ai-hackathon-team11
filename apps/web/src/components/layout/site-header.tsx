@@ -23,39 +23,6 @@ export function SiteHeader() {
 	// Find the current site
 	const currentSite = sites.find((site) => site.id === siteId);
 
-	// Generate breadcrumbs based on current path
-	const generateBreadcrumbs = () => {
-		const segments = pathname.split("/").filter(Boolean);
-		const breadcrumbs = [];
-
-		// Always start with the site name
-		if (currentSite) {
-			breadcrumbs.push({
-				label: currentSite.name,
-				href: `/dashboard/site/${siteId}`,
-			});
-		}
-
-		// Add navigation segments
-		const siteIndex = segments.indexOf("site");
-		if (siteIndex !== -1 && segments[siteIndex + 1] === siteId) {
-			for (let i = siteIndex + 2; i < segments.length; i++) {
-				const segment = segments[i];
-				const label = segment.charAt(0).toUpperCase() + segment.slice(1);
-				const href = `/${segments.slice(0, i + 1).join("/")}`;
-
-				breadcrumbs.push({
-					label,
-					href,
-				});
-			}
-		}
-
-		return breadcrumbs;
-	};
-
-	const breadcrumbs = generateBreadcrumbs();
-
 	// Determine if we're on a page that can be edited
 	const isEditablePage =
 		pathname.includes("/pages/") && !pathname.endsWith("/pages");
@@ -77,13 +44,8 @@ export function SiteHeader() {
 					</div>
 				)}
 
-				{/* Breadcrumb separator */}
-				{breadcrumbs.length > 1 && (
-					<div className="text-shortpoint-text-placeholder">/</div>
-				)}
-
 				{/* Breadcrumbs */}
-				<Breadcrumbs items={breadcrumbs} />
+				<Breadcrumbs />
 			</div>
 
 			{/* Right side - Action buttons */}
