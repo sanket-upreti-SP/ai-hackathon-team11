@@ -24,6 +24,16 @@ export interface Site {
 	pageCount: number;
 	teamMembers: number;
 	theme?: SiteTheme;
+	template?: SiteTemplate;
+}
+
+export interface SiteTemplate {
+	id: string;
+	name: string;
+	category: string;
+	previewImage: string;
+	description: string;
+	url: string;
 }
 
 export interface SiteTheme {

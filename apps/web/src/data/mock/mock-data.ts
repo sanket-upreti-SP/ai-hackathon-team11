@@ -3,6 +3,7 @@ import type {
 	Navigation,
 	Page,
 	Site,
+	SiteTemplate,
 	Tenant,
 	User,
 } from "@/types/tenant";
@@ -83,6 +84,16 @@ export const mockSites: Site[] = [
 			secondaryColor: "#5774A8",
 			updatedAt: new Date("2024-01-15"),
 		},
+		template: {
+			id: "template_hr_portal",
+			name: "HR Portal",
+			category: "Human Resources",
+			previewImage:
+				"https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=300&h=200&fit=crop",
+			description:
+				"Employee-focused HR portal with resources and benefits information",
+			url: "/templates/hr-portal",
+		},
 	},
 	{
 		id: "site_finance_dashboard",
@@ -105,6 +116,15 @@ export const mockSites: Site[] = [
 			primaryColor: "#059669",
 			secondaryColor: "#047857",
 			updatedAt: new Date("2024-01-12"),
+		},
+		template: {
+			id: "template_finance_hub",
+			name: "Finance Hub",
+			category: "Finance",
+			previewImage:
+				"https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=300&h=200&fit=crop",
+			description: "Financial reporting and budget management template",
+			url: "/templates/finance-hub",
 		},
 	},
 	{
@@ -129,6 +149,15 @@ export const mockSites: Site[] = [
 			secondaryColor: "#6D28D9",
 			updatedAt: new Date("2024-01-22"),
 		},
+		template: {
+			id: "template_it_support",
+			name: "IT Support Center",
+			category: "Technology",
+			previewImage:
+				"https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=300&h=200&fit=crop",
+			description: "Technical support portal with ticketing system",
+			url: "/templates/it-support-center",
+		},
 	},
 	{
 		id: "site_sales_hub",
@@ -151,6 +180,15 @@ export const mockSites: Site[] = [
 			primaryColor: "#DC2626",
 			secondaryColor: "#B91C1C",
 			updatedAt: new Date("2024-01-16"),
+		},
+		template: {
+			id: "template_sales_crm",
+			name: "Sales CRM",
+			category: "Sales",
+			previewImage:
+				"https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=300&h=200&fit=crop",
+			description: "Customer relationship management for sales teams",
+			url: "/templates/sales-crm",
 		},
 	},
 	{
@@ -175,6 +213,15 @@ export const mockSites: Site[] = [
 			secondaryColor: "#C2410C",
 			updatedAt: new Date("2024-01-17"),
 		},
+		template: {
+			id: "template_marketing_hub",
+			name: "Marketing Hub",
+			category: "Marketing",
+			previewImage:
+				"https://images.unsplash.com/photo-1533750349088-cd871a92f312?w=300&h=200&fit=crop",
+			description: "Marketing campaign management and brand assets",
+			url: "/templates/marketing-hub",
+		},
 	},
 	{
 		id: "site_operations",
@@ -198,6 +245,76 @@ export const mockSites: Site[] = [
 			secondaryColor: "#334155",
 			updatedAt: new Date("2023-12-15"),
 		},
+		template: {
+			id: "template_corporate_dashboard",
+			name: "Corporate Dashboard",
+			category: "Business",
+			previewImage:
+				"https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=300&h=200&fit=crop",
+			description:
+				"Professional corporate dashboard template with charts and analytics",
+			url: "/templates/corporate-dashboard",
+		},
+	},
+];
+
+// Mock templates
+export const mockTemplates: SiteTemplate[] = [
+	{
+		id: "template_corporate_dashboard",
+		name: "Corporate Dashboard",
+		category: "Business",
+		previewImage:
+			"https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=300&h=200&fit=crop",
+		description:
+			"Professional corporate dashboard template with charts and analytics",
+		url: "/templates/corporate-dashboard",
+	},
+	{
+		id: "template_hr_portal",
+		name: "HR Portal",
+		category: "Human Resources",
+		previewImage:
+			"https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=300&h=200&fit=crop",
+		description:
+			"Employee-focused HR portal with resources and benefits information",
+		url: "/templates/hr-portal",
+	},
+	{
+		id: "template_finance_hub",
+		name: "Finance Hub",
+		category: "Finance",
+		previewImage:
+			"https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=300&h=200&fit=crop",
+		description: "Financial reporting and budget management template",
+		url: "/templates/finance-hub",
+	},
+	{
+		id: "template_it_support",
+		name: "IT Support Center",
+		category: "Technology",
+		previewImage:
+			"https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=300&h=200&fit=crop",
+		description: "Technical support portal with ticketing system",
+		url: "/templates/it-support-center",
+	},
+	{
+		id: "template_sales_crm",
+		name: "Sales CRM",
+		category: "Sales",
+		previewImage:
+			"https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=300&h=200&fit=crop",
+		description: "Customer relationship management for sales teams",
+		url: "/templates/sales-crm",
+	},
+	{
+		id: "template_marketing_hub",
+		name: "Marketing Hub",
+		category: "Marketing",
+		previewImage:
+			"https://images.unsplash.com/photo-1533750349088-cd871a92f312?w=300&h=200&fit=crop",
+		description: "Marketing campaign management and brand assets",
+		url: "/templates/marketing-hub",
 	},
 ];
 

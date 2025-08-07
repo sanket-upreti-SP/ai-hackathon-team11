@@ -1,8 +1,9 @@
 "use client";
 
-import { Plus } from "lucide-react";
+import { Plus, Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import { SiteCard } from "@/components/dashboard/site-card";
+import { Input } from "@/components/ui/input";
 import { useDashboardStore } from "@/stores/dashboard-store";
 import { useTenantStore } from "@/stores/tenant-store";
 import { showNotification, useUIStore } from "@/stores/ui-store";
@@ -55,6 +56,17 @@ export default function DashboardPage() {
 
 	return (
 		<div className="h-full">
+			{/* Center Section - Search Bar (400px width from dashboard.svg) */}
+			<div className="mb-4 flex justify-end">
+				<div className="relative w-[400px]">
+					<Search className="-translate-y-1/2 absolute top-1/2 left-4 h-4 w-4 transform text-gray-400" />
+					<Input
+						type="search"
+						placeholder="Search..."
+						className="h-[40px] w-full rounded-md border border-gray-200 bg-white pr-4 pl-12 focus:border-shortpoint-primary focus:outline-none"
+					/>
+				</div>
+			</div>
 			{/* Sites Grid - matches dashboard.svg layout with 6 cards in 2 rows */}
 			<div className="grid h-full grid-cols-3 gap-6">
 				{!isLoading && sites.length === 0 ? (

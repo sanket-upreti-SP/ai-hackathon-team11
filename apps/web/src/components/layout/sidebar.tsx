@@ -24,16 +24,16 @@ export function Sidebar() {
 			active: pathname === "/dashboard",
 		},
 		{
-			label: "Tenant Configuration",
-			href: "/dashboard/tenant-config",
-			icon: Settings,
-			active: pathname.startsWith("/dashboard/tenant-config"),
-		},
-		{
-			label: "Licensing Configuration",
+			label: "Licensing",
 			href: "/dashboard/licensing",
 			icon: CreditCard,
 			active: pathname.startsWith("/dashboard/licensing"),
+		},
+		{
+			label: "Tenant Settings",
+			href: "/dashboard/tenant-config",
+			icon: Settings,
+			active: pathname.startsWith("/dashboard/tenant-config"),
 		},
 		{
 			label: "Support",
@@ -85,13 +85,6 @@ export function Sidebar() {
 					})}
 				</ul>
 			</nav>
-
-			{/* Sidebar Footer - positioned at bottom */}
-			<div className="mt-auto border-shortpoint-border border-t px-5 py-4">
-				<div className="text-shortpoint-text-placeholder text-xs">
-					ShortPoint Standalone v1.0
-				</div>
-			</div>
 		</div>
 	);
 }
