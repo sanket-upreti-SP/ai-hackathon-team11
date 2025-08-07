@@ -1,19 +1,11 @@
-export interface AuthUser {
+export interface User {
 	id: string;
-	clerkId: string;
 	email: string;
-	role: "ADMIN" | "NORMAL";
-	tenantId: string;
-	firstName?: string;
-	lastName?: string;
+	firstName: string;
+	lastName: string;
 	avatar?: string;
-}
-
-export interface AuthState {
-	user: AuthUser | null;
-	isLoading: boolean;
-	isAuthenticated: boolean;
-	error: string | null;
+	role: "admin" | "user";
+	createdAt: Date;
 }
 
 export interface LoginCredentials {
@@ -21,9 +13,27 @@ export interface LoginCredentials {
 	password: string;
 }
 
-export interface RegisterCredentials {
-	email: string;
-	password: string;
+export interface SignupData {
 	firstName: string;
 	lastName: string;
+	email: string;
+	password: string;
+	confirmPassword: string;
+	acceptTerms: boolean;
+}
+
+export interface AuthState {
+	user: User | null;
+	isAuthenticated: boolean;
+	isLoading: boolean;
+}
+
+export interface StoredUser extends User {
+	password: string; // Only stored locally for demo purposes
+}
+
+export interface AuthSession {
+	userId: string;
+	email: string;
+	timestamp: number;
 }
